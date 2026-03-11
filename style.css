@@ -1,0 +1,203 @@
+/* Import Fonts: Cinzel for headings, Montserrat for body */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap');
+
+:root {
+    --oceanic-blue: #013a63;
+    --jungle-green: #2d6a4f;
+    --sand: #f8f9fa;
+    --coral: #ff7f50;
+    --glass: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--sand);
+    color: #333;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+}
+
+/* Custom Navbar (Glassmorphism) */
+.navbar {
+    background: rgba(1, 58, 99, 0.8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s ease;
+}
+
+/* Hero Section (Parallax) */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(1, 58, 99, 0.6), rgba(45, 106, 79, 0.6)),
+        url('https://www.rappler.com/tachyon/2025/08/DINAGAT-ISLANDS-AUG-2-2025-02.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+/* Weather UI Widget */
+.weather-widget {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    padding: 15px 25px;
+    z-index: 10;
+    text-align: left;
+    color: white;
+    border-left: 4px solid var(--coral);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    color: var(--oceanic-blue);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card-dark {
+    background: rgba(1, 58, 99, 0.85);
+    color: var(--sand);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Destinations & Plate Cards */
+.dest-card {
+    overflow: hidden;
+    border: none;
+    border-radius: 20px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.dest-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dest-card img {
+    transition: transform 0.6s ease;
+    height: 300px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.dest-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Hover Scale Buttons */
+.btn-coral {
+    background-color: var(--coral);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-coral:hover {
+    background-color: #ff6347;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 127, 80, 0.4);
+}
+
+/* Back to Top */
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 99;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.3s ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#backToTop:hover {
+    transform: translateY(-5px);
+}
+
+/* Fat Footer */
+.fat-footer {
+    background-color: var(--oceanic-blue);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 60px 0 20px 0;
+    font-size: 0.95rem;
+}
+
+.fat-footer h5 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.fat-footer a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.fat-footer a:hover {
+    color: var(--coral);
+}
+
+/* Timeline specific */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 2rem;
+    border-left: 2px solid var(--coral);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--coral);
+    border: 2px solid white;
+}
